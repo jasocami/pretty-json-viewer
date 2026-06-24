@@ -1,0 +1,95 @@
+// ─── Variables ────────────────────────────────────────────────────────────────
+
+$pj-font:        'Courier New', monospace;
+$pj-font-size:   14px;
+$pj-line-height: 22px;
+$pj-border:      rgba(0, 0, 0, 0.06);
+$pj-radius:      5px;
+
+// Solarized palette
+$pj-base:        #839496;
+$pj-key:         #268bd2;
+$pj-string:      #2aa198;
+$pj-number:      #d33682;
+$pj-keyword:     #859900;
+$pj-bracket:     #657b83;
+$pj-error:       #d32f2f;
+$pj-count:       #aaa;
+
+// ─── Container ────────────────────────────────────────────────────────────────
+
+.pj {
+  width: 100%;
+  overflow-y: auto;
+  font-family: $pj-font;
+  font-size: $pj-font-size;
+  color: $pj-base;
+  border: 1px solid $pj-border;
+  padding: 5px 10px;
+  border-radius: $pj-radius;
+  box-sizing: border-box;
+}
+
+// ─── Virtual scroll internals ─────────────────────────────────────────────────
+
+.pj-spacer {
+  position: relative;
+}
+
+.pj-viewport {
+  position: absolute;
+  width: 100%;
+  top: 0;
+}
+
+.pj-line {
+  height: $pj-line-height;
+  line-height: $pj-line-height;
+  white-space: pre;
+}
+
+// ─── States ───────────────────────────────────────────────────────────────────
+
+.pj-status {
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pj-spinner {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  border: 3px solid rgba(0, 0, 0, 0.1);
+  border-top-color: $pj-key;
+  border-radius: 50%;
+  animation: pj-spin 0.7s linear infinite;
+}
+
+@keyframes pj-spin {
+  to { transform: rotate(360deg); }
+}
+
+.pj-error {
+  color: $pj-error;
+  font-size: 13px;
+}
+
+.pj-count {
+  font-size: 11px;
+  color: $pj-count;
+  text-align: right;
+  padding-top: 4px;
+  border-top: 1px solid $pj-border;
+  margin-top: 4px;
+}
+
+// ─── Syntax highlighting ──────────────────────────────────────────────────────
+
+.pj-key         { color: $pj-key;     font-weight: 600; }
+.pj-string      { color: $pj-string; }
+.pj-number      { color: $pj-number; }
+.pj-keyword     { color: $pj-keyword; font-style: italic; }
+.pj-bracket     { color: $pj-bracket; }
+.pj-punctuation { color: $pj-base; }
